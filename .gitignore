@@ -54,3 +54,4 @@ tmp/
 
 # ── Claude Code internal ───────────────────────────────
 .claude/
+/_gsdata_
