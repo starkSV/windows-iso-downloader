@@ -7,14 +7,12 @@ declare(strict_types=1);
  *   GET api.php?action=skuinfo&product_id=3262
  *   GET api.php?action=links&product_id=3262&sku_id=...[&force=1]
  *   GET api.php?action=evallinks&product=server-2025
- *   GET api.php?action=health
+ *   GET api.php?action=me        (tên người dùng + CSRF)
+ *   GET api.php?action=health    (công khai)
+ *   Mọi action khác yêu cầu đăng nhập (401 nếu chưa).
  */
 
-$app = dirname(__DIR__) . '/app';
-foreach (['MsdlException', 'Store', 'RateLimiter', 'Http', 'Microsoft', 'EvalCenter', 'Service'] as $c) {
-    require_once "$app/$c.php";
-}
-$cfg = require "$app/config.php";
+require_once dirname(__DIR__) . '/app/bootstrap.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
@@ -28,41 +26,34 @@ function out(int $code, array $body): never
     exit;
 }
 
-function clientIp(array $cfg): string
-{
-    $ip = $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
-    if (!empty($cfg['trust_proxy_headers'])) {
-        foreach (['HTTP_CF_CONNECTING_IP', 'HTTP_X_REAL_IP', 'HTTP_X_FORWARDED_FOR'] as $h) {
-            if (!empty($_SERVER[$h])) {
-                $cand = trim(explode(',', (string)$_SERVER[$h])[0]);
-                if (filter_var($cand, FILTER_VALIDATE_IP)) {
-                    return $cand;
-                }
-            }
-        }
-    }
-    return $ip;
-}
-
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET') {
     out(405, ['error' => 'Method not allowed']);
 }
 
-$products = json_decode((string)@file_get_contents($cfg['products_file']), true) ?: [];
 $action = (string)($_GET['action'] ?? '');
 
 try {
-    if (!is_dir($cfg['storage_dir']) || !is_writable($cfg['storage_dir'])) {
-        out(500, ['error' => 'Thư mục storage/ không ghi được. Hãy cấp quyền ghi cho user của PHP-FPM.']);
+    [$cfg, $store, $auth] = msdl_boot();
+    $products = json_decode((string)@file_get_contents($cfg['products_file']), true) ?: [];
+
+    if ($action === 'health') { // công khai, không lộ phiên bản
+        out(200, ['ok' => true, 'curl' => function_exists('curl_init'), 'worker' => ($cfg['worker_url'] ?? '') !== '']);
     }
-    $store = new Store($cfg['storage_dir']);
+    $user = $auth->user();
+    if ($user === null) {
+        out(401, ['error' => 'Cần đăng nhập.', 'login' => true]);
+    }
+    session_write_close(); // nhả khóa file phiên: các request chậm (gọi Microsoft) không chặn nhau
     $store->gc();
     $http = new Http($cfg);
     $svc = new Service(new Microsoft($http, $store, $cfg), new EvalCenter($http), $store, $cfg, $products);
 
     switch ($action) {
-        case 'health':
-            out(200, ['ok' => true, 'php' => PHP_VERSION, 'curl' => function_exists('curl_init'), 'worker' => ($cfg['worker_url'] ?? '') !== '']);
+        case 'me':
+            session_start(); // mở lại để đọc/tạo token CSRF
+            $csrf = $auth->csrf();
+            session_write_close();
+            out(200, ['username' => $user, 'csrf' => $csrf]);
 
         case 'catalog':
             $consumer = [];
@@ -96,7 +87,7 @@ try {
             }
             $force = ($_GET['force'] ?? '') === '1' || ($_GET['force'] ?? '') === 'true';
             $rl = new RateLimiter($store, (float)$cfg['rate_limit_per_min'], (float)$cfg['rate_limit_burst']);
-            $ip = clientIp($cfg);
+            $ip = msdl_client_ip($cfg);
             $r = $svc->links($pid, $sku, $force, static fn(): bool => $rl->allow($ip));
             header('X-MSDL-Link-Status: ' . $r['cache']);
             out(200, ['product_id' => $pid, 'sku_id' => $sku] + $r);

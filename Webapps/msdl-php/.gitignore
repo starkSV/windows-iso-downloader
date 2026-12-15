@@ -2,5 +2,6 @@
 storage/cache/*
 storage/sessions/*
 storage/ratelimit/*
+storage/php-sessions/*
 !storage/*/.gitkeep
 app/config.local.php

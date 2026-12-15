@@ -9,7 +9,7 @@
       tagline: 'Tải ISO Windows trực tiếp từ Microsoft',
       heroTitle: 'Tải ISO Windows chính thức, trực tiếp từ Microsoft',
       heroText: 'Chọn phiên bản và ngôn ngữ — ứng dụng lấy link tải ký sẵn từ máy chủ Microsoft. File được tải thẳng từ CDN của Microsoft, không đi qua máy chủ này.',
-      tabWin: 'Windows 11 / 10 / 8.1', tabEval: 'Server & Enterprise (dùng thử)',
+      tabWin: 'Windows 11 / 10 / 8.1', tabEval: 'Server & Enterprise (dùng thử)', logout: 'Đăng xuất',
       showChina: 'Hiện bản China', all: 'Tất cả',
       chooseLang: 'Ngôn ngữ', pickLang: '— Chọn ngôn ngữ —', getLinks: 'Lấy link tải',
       loadingLang: 'Đang tải danh sách ngôn ngữ…', loadingLinks: 'Đang lấy link từ Microsoft…',
@@ -27,7 +27,7 @@
       tagline: 'Download Windows ISOs straight from Microsoft',
       heroTitle: 'Official Windows ISOs, straight from Microsoft',
       heroText: 'Pick a version and language — the app fetches the signed download link from Microsoft. The file is downloaded directly from Microsoft’s CDN, never through this server.',
-      tabWin: 'Windows 11 / 10 / 8.1', tabEval: 'Server & Enterprise (evaluation)',
+      tabWin: 'Windows 11 / 10 / 8.1', tabEval: 'Server & Enterprise (evaluation)', logout: 'Sign out',
       showChina: 'Show China editions', all: 'All',
       chooseLang: 'Language', pickLang: '— Select language —', getLinks: 'Get download links',
       loadingLang: 'Loading languages…', loadingLinks: 'Fetching links from Microsoft…',
@@ -70,6 +70,7 @@
     catch { throw Object.assign(new Error(t('network')), { status: 0 }); }
     let data = {};
     try { data = await res.json(); } catch { /* không phải JSON */ }
+    if (res.status === 401) { location.replace('login.php'); throw Object.assign(new Error(data.error || 'Unauthorized'), { status: 401 }); }
     if (!res.ok) throw Object.assign(new Error(data.error || `HTTP ${res.status}`), { status: res.status, data });
     return data;
   }
@@ -260,7 +261,11 @@
     $('langSel').onchange = () => { $('getBtn').disabled = !$('langSel').value; };
     $('getBtn').onclick = () => fetchLinks(false);
     $('evalLang').onchange = paintEval;
-    try { catalog = await api({ action: 'catalog' }); }
+    try {
+      const me = await api({ action: 'me' });
+      $('whoName').textContent = me.username; $('logoutCsrf').value = me.csrf;
+      catalog = await api({ action: 'catalog' });
+    }
     catch (e) { $('productGrid').append(el('p', { class: 'msg err', text: `${t('err')}: ${e.message}` })); return; }
     renderProducts(); renderEval();
   }

@@ -32,7 +32,18 @@ $config = [
 
     // Đường dẫn
     'storage_dir' => dirname(__DIR__) . '/storage',
-    'products_file' => dirname(__DIR__) . '/public/data/products.json',
+    'products_file' => __DIR__ . '/data/products.json',
+
+    // --- Đăng nhập ---
+    // Mật khẩu chỉ lưu dạng băm bcrypt. Tạo băm mới:
+    //   php -r 'echo password_hash("mat-khau-moi", PASSWORD_BCRYPT), "\n";'
+    'auth_users' => [
+        'hoang' => '$2y$12$3Dvqwl6GLpuyRiZYujf2jugFKOERB6GU/dXVhzc6z30OI3V5sjwGy',
+    ],
+    'session_lifetime'  => 8 * 3600,  // 8 giờ
+    'login_max_fails'   => 5,         // sai quá số lần này (theo IP) trong cửa sổ bên dưới → khóa tạm
+    'login_fail_window' => 900,       // 15 phút
+    'login_lock_secs'   => 900,
 ];
 
 $local = __DIR__ . '/config.local.php';
