@@ -1,0 +1,6 @@
+# Dữ liệu chạy (cache, phiên, rate-limit) — không đưa vào git
+storage/cache/*
+storage/sessions/*
+storage/ratelimit/*
+!storage/*/.gitkeep
+app/config.local.php

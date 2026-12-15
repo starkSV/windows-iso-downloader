@@ -1,0 +1,44 @@
+# MSDL-PHP — server block mẫu cho nginx + PHP-FPM.
+# Đặt vào /etc/nginx/conf.d/msdl.conf (hoặc sites-available), sửa server_name, root và fastcgi_pass.
+#
+# QUAN TRỌNG: root trỏ vào thư mục  public/  — KHÔNG phải thư mục msdl-php.
+# Nhờ vậy app/ (mã + config) và storage/ (cache) không bao giờ được phục vụ ra web.
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name iso.example.com;
+
+    root /var/www/msdl-php/public;
+    index index.html;
+
+    # Header bảo mật (CSP cũng đã có trong index.html)
+    add_header X-Content-Type-Options nosniff always;
+    add_header X-Frame-Options DENY always;
+    add_header Referrer-Policy no-referrer always;
+
+    gzip on;
+    gzip_types text/css application/javascript application/json image/svg+xml;
+
+    # Chặn file ẩn và mọi file nhạy cảm
+    location ~ /\.(?!well-known) { deny all; }
+    location ~* \.(?:sample|local|lock|log|md|sh)$ { deny all; }
+
+    # Trang tĩnh
+    location / {
+        try_files $uri $uri/ =404;
+    }
+    location /assets/ {
+        expires 1h;
+        add_header Cache-Control "public";
+    }
+
+    # Chỉ DUY NHẤT api.php được chạy PHP
+    location = /api.php {
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root/api.php;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;   # đổi theo phiên bản PHP của bạn, hoặc 127.0.0.1:9000
+        fastcgi_read_timeout 90s;                     # lấy link eval có thể mất vài chục giây lần đầu
+    }
+    location ~ \.php$ { return 404; }
+}
