@@ -34,7 +34,11 @@ $action = (string)($_GET['action'] ?? '');
 
 try {
     [$cfg, $store, $auth] = msdl_boot();
-    $products = json_decode((string)@file_get_contents($cfg['products_file']), true) ?: [];
+    $load = static fn(string $f): array => json_decode((string)@file_get_contents($f), true) ?: [];
+    $current = $load($cfg['products_file']);
+    // Phiên bản cũ (ID đã kiểm tra còn dùng được với API Microsoft); ID trùng bản hiện hành thì bản hiện hành thắng.
+    $products = $current + $load(dirname($cfg['products_file']) . '/legacy.json');
+    $archived = $load(dirname($cfg['products_file']) . '/archived.json'); // Win 7/Vista/XP: chỉ là liên kết ngoài
 
     if ($action === 'health') { // công khai, không lộ phiên bản
         out(200, ['ok' => true, 'curl' => function_exists('curl_init'), 'worker' => ($cfg['worker_url'] ?? '') !== '']);
@@ -60,12 +64,16 @@ try {
             foreach ($products as $id => $p) {
                 $consumer[] = ['id' => (string)$id] + $p;
             }
+            $arch = [];
+            foreach ($archived as $id => $p) {
+                $arch[] = ['id' => (string)$id] + $p;
+            }
             $eval = [];
             foreach (EvalCenter::PRODUCTS as $slug => $p) {
                 $eval[] = ['slug' => $slug, 'name' => $p['name']];
             }
             header('Cache-Control: public, max-age=300');
-            out(200, ['consumer' => $consumer, 'eval' => $eval]);
+            out(200, ['consumer' => $consumer, 'archived' => $arch, 'eval' => $eval]);
 
         case 'skuinfo':
             $pid = (string)($_GET['product_id'] ?? '');

@@ -1,0 +1,476 @@
+{
+  "55": {
+    "name": "Windows 8.1 N (9600.17415)",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "61": {
+    "name": "Windows 8.1 K (9600.17415)",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "62": {
+    "name": "Windows 8.1 KN (9600.17415)",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "79": {
+    "name": "Windows 10 1507",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "80": {
+    "name": "Windows 10 1507 KN",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "81": {
+    "name": "Windows 10 1507 N",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "82": {
+    "name": "Windows 10 1507 Single Language",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "99": {
+    "name": "Windows 10 1511",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "104": {
+    "name": "Windows 10 1511 KN",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "105": {
+    "name": "Windows 10 1511 N",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "106": {
+    "name": "Windows 10 1511 Single Language",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "109": {
+    "name": "Windows 10 1511 v2",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "114": {
+    "name": "Windows 10 1511 v2 KN",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "115": {
+    "name": "Windows 10 1511 v2 N",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "116": {
+    "name": "Windows 10 1511 v2 Single Language",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "178": {
+    "name": "Windows 10 1511 v3",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "182": {
+    "name": "Windows 10 1511 v3 KN",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "183": {
+    "name": "Windows 10 1511 v3 N",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "184": {
+    "name": "Windows 10 1511 v3 Single Language",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "244": {
+    "name": "Windows 10 1607",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "245": {
+    "name": "Windows 10 1607 N",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "246": {
+    "name": "Windows 10 1607 Single Language",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "247": {
+    "name": "Windows 10 1607 China Get Genuine",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "361": {
+    "name": "Windows 10 1703",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "362": {
+    "name": "Windows 10 1703 N",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "363": {
+    "name": "Windows 10 1703 Single Language",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "364": {
+    "name": "Windows 10 1703 Home China",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "484": {
+    "name": "Windows 10 1709",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "485": {
+    "name": "Windows 10 1709 Home China",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "488": {
+    "name": "Windows 10 Education 1709",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "637": {
+    "name": "Windows 10 1803",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "638": {
+    "name": "Windows 10 1803 Home China",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "641": {
+    "name": "Windows 10 Education 1803",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "651": {
+    "name": "Windows 10 1803_1",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "652": {
+    "name": "Windows 10 1803_1 Home China",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "655": {
+    "name": "Windows 10 Education 1803_1",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "1019": {
+    "name": "Windows 10 1809",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "1020": {
+    "name": "Windows 10 1809 Home China",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "1021": {
+    "name": "Windows 10 Education 1809",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "1056": {
+    "name": "Windows 10 Education 1809 October",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "1060": {
+    "name": "Windows 10 1809 October",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "1061": {
+    "name": "Windows 10 1809 Home China October",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "1202": {
+    "name": "Windows 10 Education 1809 v2 October",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "1203": {
+    "name": "Windows 10 1809 v2 October",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "1204": {
+    "name": "Windows 10 1809 v2 Home China October",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "1214": {
+    "name": "Windows 10 1903",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "1215": {
+    "name": "Windows 10 1903 Home China",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "1216": {
+    "name": "Windows 10 Education 1903",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "1384": {
+    "name": "Windows 10 1903 V2",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "1385": {
+    "name": "Windows 10 1903 V2 Home China",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "1386": {
+    "name": "Windows 10 Education 1903 V2",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "1429": {
+    "name": "Windows 10 1909",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "1430": {
+    "name": "Windows 10 1909 Home China",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "1431": {
+    "name": "Windows 10 Education 1909",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "1625": {
+    "name": "Windows 10 Education 2004",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "1626": {
+    "name": "Windows 10 2004",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "1627": {
+    "name": "Windows 10 2004 Home China",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "1805": {
+    "name": "Windows 10 Education 20H2",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "1806": {
+    "name": "Windows 10 20H2 Home China",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "1807": {
+    "name": "Windows 10 20H2",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "1882": {
+    "name": "Windows 10 20H2 v2",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "1883": {
+    "name": "Windows 10 20H2 v2 Home China",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "1884": {
+    "name": "Windows 10 Education 20H2 v2",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "2032": {
+    "name": "Windows 10 Education 21H1",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "2033": {
+    "name": "Windows 10 21H1",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "2034": {
+    "name": "Windows 10 21H1 Home China",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "2069": {
+    "name": "Windows 11 21H2",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "2070": {
+    "name": "Windows 11 Home China 21H2",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "2084": {
+    "name": "Windows 10 21H2",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "2085": {
+    "name": "Windows 10 21H2 Home China",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "2093": {
+    "name": "Windows 11 21H2 v1",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "2094": {
+    "name": "Windows 11 21H2 v1 Home China",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "2370": {
+    "name": "Windows 11 22H2 v1",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "2371": {
+    "name": "Windows 11 22H2 v1 Home China",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "2377": {
+    "name": "Windows 10 22H2",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "2860": {
+    "name": "Windows 11 23H2",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "2861": {
+    "name": "Windows 11 23H2 Home China",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "2935": {
+    "name": "Windows 11 23H2 v2 (Build 22631.2861)",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  },
+  "2936": {
+    "name": "Windows 11 23H2 Home China v2 (Build 22631.2861)",
+    "badge": "OLD",
+    "archs": [],
+    "legacy": true
+  }
+}

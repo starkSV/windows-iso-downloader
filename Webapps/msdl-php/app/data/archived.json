@@ -1,0 +1,5 @@
+{
+  "win-7":     {"name": "Windows 7 (all editions)",     "family": "7",     "url": "https://os.click/en/Windows:Windows_7"},
+  "win-vista": {"name": "Windows Vista (all editions)", "family": "vista", "url": "https://os.click/en/Windows:Windows_Vista"},
+  "win-xp":    {"name": "Windows XP (all editions)",    "family": "xp",    "url": "https://os.click/en/Windows:Windows_XP"}
+}

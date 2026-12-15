@@ -82,9 +82,24 @@ Mọi khóa mặc định nằm trong `app/config.php` (TTL cache, timeout, v.v.
 
 Microsoft dùng hệ thống chống bot (Sentinel) và **có thể chặn IP của datacenter** khi gọi API lấy link tải (xem mục "Sentinel WAF resilience" trong `CLAUDE.md`). Hậu quả nếu bị chặn: `skuinfo` và `evallinks` vẫn chạy, nhưng `links` trả lỗi `Sentinel marked this request as rejected` (ứng dụng chuyển sang chế độ *lockdown* và chỉ phát link đã cache). Cách xử lý: thử lại sau, dùng IP khác, hoặc định tuyến qua Cloudflare Worker bằng `worker_url`. Đây là hạn chế phía Microsoft, không thể khắc phục từ mã nguồn.
 
+## Phiên bản cũ (tích hợp từ `old-version/`)
+
+Chip **Phiên bản cũ / Older versions** trên trang chính gộp hai nguồn lấy từ mã cũ:
+
+| Nguồn | Nội dung | Link tải |
+|---|---|---|
+| `app/data/legacy.json` (79 mục) | Windows 8.1 (N/K/KN), Windows 10 từ 1507 đến 22H2 (kể cả Education, Single Language, China), Windows 11 21H2–23H2 | **Trực tiếp từ Microsoft**, qua cùng API/cache/đăng nhập như bản hiện hành |
+| `app/data/archived.json` | Windows 7, Vista, XP | **Chỉ là liên kết ngoài** tới trang bên thứ ba `os.click` (như mã cũ) |
+
+Lưu ý trung thực:
+- Microsoft **không còn lưu** ISO Windows 7/Vista/XP trên máy chủ tải xuống nên không thể tạo link trực tiếp. MSDL chỉ mở trang `os.click` (bên thứ ba, không kiểm soát được nội dung) kèm cảnh báo đối chiếu hash SHA; các hệ điều hành này đã hết hỗ trợ bảo mật.
+- Danh sách ID cũ được kiểm tra ngày 2026-12-15 bằng API thật: cả 104 ID đều trả về danh sách ngôn ngữ; lấy mẫu link tải thì Windows 10 1507→22H2 và Windows 11 21H2→23H2 đều có link. Đã loại ID `48` (8.1 Single Language, Microsoft không còn link) và 9 mục *IoT Core* (không phải ISO, API báo lỗi). Một số ID có thể không còn link vào lúc bạn dùng — giao diện sẽ báo lỗi.
+- Các mục Microsoft Office trong mã cũ không được đưa vào (ngoài phạm vi ISO Windows).
+- Sentinel đôi khi từ chối ngẫu nhiên (~20%) — bấm lấy link lại sau ít phút.
+
 ## Cập nhật danh mục sản phẩm
 
-`app/data/products.json` là bản sao của `frontend/public/data/products.json`. Khi repo gốc thêm bản Windows mới, chép đè file này (nằm ngoài docroot) (và thêm ID tương ứng nếu cần) — API chỉ chấp nhận ID có trong file.
+`app/data/products.json` là bản sao của `frontend/public/data/products.json`. Khi repo gốc thêm bản Windows mới, chép đè file này (nằm ngoài docroot) (và thêm ID tương ứng nếu cần) — API chỉ chấp nhận ID có trong `products.json` hoặc `legacy.json`.
 
 ## Bảo mật
 

@@ -9,7 +9,10 @@
       tagline: 'Tải ISO Windows trực tiếp từ Microsoft',
       heroTitle: 'Tải ISO Windows chính thức, trực tiếp từ Microsoft',
       heroText: 'Chọn phiên bản và ngôn ngữ — ứng dụng lấy link tải ký sẵn từ máy chủ Microsoft. File được tải thẳng từ CDN của Microsoft, không đi qua máy chủ này.',
-      tabWin: 'Windows 11 / 10 / 8.1', tabEval: 'Server & Enterprise (dùng thử)', logout: 'Đăng xuất',
+      tabWin: 'Windows 11 / 10 / 8.1', tabEval: 'Server & Enterprise (dùng thử)', logout: 'Đăng xuất', oldChip: 'Phiên bản cũ', searchPh: 'Tìm (vd: 1607, Education, XP…)', oldCount: 'mục',
+      oldNote: 'Các bản Windows cũ (8.1, 10 từ 1507, 11 từ 21H2) vẫn lấy link trực tiếp từ Microsoft nếu Microsoft còn lưu. Windows 7 / Vista / XP không còn trên máy chủ Microsoft — chỉ có liên kết sang kho lưu trữ bên thứ ba.',
+      extTitle: 'Bản lưu trữ — không phải của Microsoft', openExternal: 'Mở kho lưu trữ (os.click) ↗',
+      extText: 'Microsoft đã gỡ bản này khỏi máy chủ tải xuống. Liên kết bên dưới dẫn tới trang của bên thứ ba (os.click), MSDL không kiểm soát và không xác minh nội dung. Hãy đối chiếu mã SHA-1/SHA-256 của file với hash gốc của Microsoft trước khi dùng; các hệ điều hành này đã hết hỗ trợ và không còn được vá lỗi bảo mật.',
       showChina: 'Hiện bản China', all: 'Tất cả',
       chooseLang: 'Ngôn ngữ', pickLang: '— Chọn ngôn ngữ —', getLinks: 'Lấy link tải',
       loadingLang: 'Đang tải danh sách ngôn ngữ…', loadingLinks: 'Đang lấy link từ Microsoft…',
@@ -27,7 +30,10 @@
       tagline: 'Download Windows ISOs straight from Microsoft',
       heroTitle: 'Official Windows ISOs, straight from Microsoft',
       heroText: 'Pick a version and language — the app fetches the signed download link from Microsoft. The file is downloaded directly from Microsoft’s CDN, never through this server.',
-      tabWin: 'Windows 11 / 10 / 8.1', tabEval: 'Server & Enterprise (evaluation)', logout: 'Sign out',
+      tabWin: 'Windows 11 / 10 / 8.1', tabEval: 'Server & Enterprise (evaluation)', logout: 'Sign out', oldChip: 'Older versions', searchPh: 'Search (e.g. 1607, Education, XP…)', oldCount: 'items',
+      oldNote: 'Older Windows builds (8.1, 10 from 1507, 11 from 21H2) still fetch direct links from Microsoft while Microsoft hosts them. Windows 7 / Vista / XP are no longer on Microsoft’s servers — only links to a third-party archive are offered.',
+      extTitle: 'Archived — not from Microsoft', openExternal: 'Open archive (os.click) ↗',
+      extText: 'Microsoft removed this release from its download servers. The link below goes to a third-party site (os.click) that MSDL does not control or verify. Compare the file’s SHA-1/SHA-256 with Microsoft’s original hash before using it; these operating systems are out of support and receive no security fixes.',
       showChina: 'Show China editions', all: 'All',
       chooseLang: 'Language', pickLang: '— Select language —', getLinks: 'Get download links',
       loadingLang: 'Loading languages…', loadingLinks: 'Fetching links from Microsoft…',
@@ -49,6 +55,7 @@
   function applyI18n() {
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-ph]').forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
     $('langBtn').textContent = lang === 'vi' ? 'EN' : 'VI';
   }
 
@@ -157,36 +164,60 @@
   }
 
   // ---------- state ----------
-  let catalog = { consumer: [], eval: [] };
+  let catalog = { consumer: [], archived: [], eval: [] };
+  let query = '';
   let family = 'all', showChina = false, selected = null, evalLinksAll = [];
 
   const familyOf = (p) => (/Windows 11/.test(p.name) ? '11' : /Windows 10/.test(p.name) ? '10' : '8');
+  const isExternalOk = (u) => { try { const x = new URL(u); return x.protocol === 'https:' && x.hostname === 'os.click'; } catch { return false; } };
 
   function renderFamilyChips() {
     const box = $('familyChips'); clear(box);
-    [['all', t('all')], ['11', 'Windows 11'], ['10', 'Windows 10'], ['8', 'Windows 8.1']].forEach(([k, label]) => {
+    [['all', t('all')], ['11', 'Windows 11'], ['10', 'Windows 10'], ['8', 'Windows 8.1'], ['old', t('oldChip')]].forEach(([k, label]) => {
       box.append(el('button', { class: 'chip', type: 'button', 'aria-pressed': String(family === k), text: label, onclick: () => { family = k; renderProducts(); renderFamilyChips(); } }));
     });
   }
 
   function renderProducts() {
     const grid = $('productGrid'); clear(grid);
-    const list = catalog.consumer.filter((p) => (family === 'all' || familyOf(p) === family) && (showChina || !/China/.test(p.name)));
+    const old = family === 'old';
+    $('oldTools').hidden = !old; $('oldNote').hidden = !old;
+    const q = query.trim().toLowerCase();
+    let list = catalog.consumer.filter((p) => (old ? !!p.legacy : !p.legacy && (family === 'all' || familyOf(p) === family))
+      && (showChina || !/China/.test(p.name)) && (!old || !q || `${p.name} ${p.id}`.toLowerCase().includes(q)));
     // x64 trước ARM64, mới nhất trước
     const arm = (p) => ((p.archs || []).includes('ARM64') ? 1 : 0);
     list.sort((a, b) => arm(a) - arm(b) || Number(b.id) - Number(a.id));
+    const ext = old ? (catalog.archived || []).filter((p) => isExternalOk(p.url) && (!q || p.name.toLowerCase().includes(q))) : [];
+    if (old) $('oldCount').textContent = `${list.length + ext.length} ${t('oldCount')}`;
     for (const p of list) {
       grid.append(el('button', {
         class: 'card pcard', type: 'button', 'aria-pressed': String(selected === p.id), onclick: () => selectProduct(p),
       }, el('span', { class: 'pname', text: p.name }),
-      el('span', { class: 'meta' }, el('span', { class: `badge ${p.badge}`, text: p.badge }), ...(p.archs || []).map((a) => el('span', { class: 'arch', text: a })))));
+      el('span', { class: 'meta' }, el('span', { class: `badge ${p.badge}`, text: p.badge }), ...(p.archs || []).map((a) => el('span', { class: 'arch', text: a })), el('span', { class: 'arch', text: `ID ${p.id}` }))));
     }
+    for (const p of ext) {
+      grid.append(el('button', { class: 'card pcard ext', type: 'button', onclick: () => selectArchived(p) },
+        el('span', { class: 'pname', text: p.name }),
+        el('span', { class: 'meta' }, el('span', { class: 'badge ARCHIVE', text: 'ARCHIVE' }), el('span', { class: 'arch', text: 'os.click' }))));
+    }
+  }
+
+  function selectArchived(p) {
+    selected = null;
+    const picker = $('picker'); picker.hidden = false;
+    $('pickerTitle').textContent = `${p.name} — ${t('extTitle')}`;
+    $('langRow').hidden = true; clear($('result')); clearInterval(timer); setMsg($('pickerMsg'), '');
+    $('archText').textContent = t('extText');
+    $('archLink').href = p.url; $('archBox').hidden = false;
+    picker.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
   function setMsg(node, text, cls = '') { node.className = `msg ${cls}`; node.textContent = text; }
 
   async function selectProduct(p) {
     selected = p.id; renderProducts();
+    $('archBox').hidden = true; $('langRow').hidden = false;
     const picker = $('picker'); picker.hidden = false;
     $('pickerTitle').textContent = p.name;
     const sel = $('langSel'), btn = $('getBtn'), msg = $('pickerMsg');
@@ -257,6 +288,7 @@
     $('langBtn').onclick = () => { lang = lang === 'vi' ? 'en' : 'vi'; localStorage.setItem('msdl.lang', lang); applyI18n(); renderFamilyChips(); };
     $('tab-win').onclick = () => showTab(true);
     $('tab-eval').onclick = () => showTab(false);
+    $('oldSearch').oninput = (e) => { query = e.target.value; renderProducts(); };
     $('showChina').onchange = (e) => { showChina = e.target.checked; renderProducts(); };
     $('langSel').onchange = () => { $('getBtn').disabled = !$('langSel').value; };
     $('getBtn').onclick = () => fetchLinks(false);

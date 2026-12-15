@@ -91,6 +91,14 @@ $calls = $ms->calls;
 try { $svc->skus('10'); } catch (MsdlException $e) {}
 check('skus: negative cache chặn gọi lại', $ms->calls === $calls);
 
+echo "Dữ liệu danh mục\n";
+$cur = json_decode(file_get_contents("$app/data/products.json"), true);
+$leg = json_decode(file_get_contents("$app/data/legacy.json"), true);
+$arc = json_decode(file_get_contents("$app/data/archived.json"), true);
+check('legacy.json hợp lệ và không trùng ID hiện hành', $leg && !array_intersect_key($leg, $cur) && count($leg) > 50);
+check('mọi ID legacy là số + có cờ legacy', !array_filter(array_keys($leg), fn($k) => !ctype_digit((string)$k)) && !array_filter($leg, fn($p) => empty($p['legacy'])));
+check('archived: chỉ trỏ tới https://os.click', $arc && !array_filter($arc, fn($p) => parse_url($p['url'], PHP_URL_SCHEME) !== 'https' || parse_url($p['url'], PHP_URL_HOST) !== 'os.click'));
+
 echo "Auth\n";
 $full = require "$app/config.php";
 $acfg = $cfg + ['auth_users' => $full['auth_users'], 'session_lifetime' => 3600, 'login_max_fails' => 3, 'login_fail_window' => 600, 'login_lock_secs' => 600, 'storage_dir' => $tmp];

@@ -36,14 +36,23 @@
         <div class="chips" id="familyChips" role="group"></div>
         <label class="check"><input type="checkbox" id="showChina"> <span data-i18n="showChina"></span></label>
       </div>
+      <div id="oldTools" class="toolbar" hidden>
+        <input id="oldSearch" type="search" maxlength="60" data-i18n-ph="searchPh" autocomplete="off">
+        <span class="muted" id="oldCount"></span>
+      </div>
+      <p id="oldNote" class="note-box" hidden data-i18n="oldNote"></p>
       <div id="productGrid" class="grid" aria-live="polite"></div>
 
       <div id="picker" class="card picker" hidden>
         <h2 id="pickerTitle"></h2>
-        <div class="row">
+        <div class="row" id="langRow">
           <label for="langSel" data-i18n="chooseLang"></label>
           <select id="langSel" disabled></select>
           <button id="getBtn" class="primary" type="button" disabled data-i18n="getLinks"></button>
+        </div>
+        <div id="archBox" class="note-box" hidden>
+          <p id="archText"></p>
+          <a id="archLink" class="btn" target="_blank" rel="noopener noreferrer" data-i18n="openExternal"></a>
         </div>
         <div id="pickerMsg" class="msg" role="status"></div>
         <div id="result"></div>
