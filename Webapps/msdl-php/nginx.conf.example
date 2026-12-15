@@ -10,7 +10,7 @@ server {
     server_name iso.example.com;
 
     root /var/www/msdl-php/public;
-    index index.html;
+    index index.php;
 
     # Header bảo mật (CSP cũng đã có trong index.html)
     add_header X-Content-Type-Options nosniff always;
@@ -26,17 +26,17 @@ server {
 
     # Trang tĩnh
     location / {
-        try_files $uri $uri/ =404;
+        try_files $uri $uri/ =404;   # "/" → index.php (kiểm tra đăng nhập)
     }
     location /assets/ {
         expires 1h;
         add_header Cache-Control "public";
     }
 
-    # Chỉ DUY NHẤT api.php được chạy PHP
-    location = /api.php {
+    # Chỉ các điểm vào sau được chạy PHP (index/login/logout/api); mọi .php khác trả 404
+    location ~ ^/(index|login|logout|api)\.php$ {
         include fastcgi_params;
-        fastcgi_param SCRIPT_FILENAME $document_root/api.php;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
         fastcgi_pass unix:/run/php/php8.3-fpm.sock;   # đổi theo phiên bản PHP của bạn, hoặc 127.0.0.1:9000
         fastcgi_read_timeout 90s;                     # lấy link eval có thể mất vài chục giây lần đầu
     }

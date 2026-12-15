@@ -61,3 +61,4 @@ pre.code{margin:0;background:var(--code);color:#e5e7eb;padding:12px 14px;border-
 .spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--brand);border-radius:50%;animation:s .7s linear infinite;vertical-align:-2px;margin-right:6px}
 @keyframes s{to{transform:rotate(360deg)}}
 [hidden]{display:none!important}
+.who{display:flex;align-items:center;gap:8px}.who form{margin:0}#whoName{font-size:13px}

@@ -24,6 +24,22 @@ Backend là bản port PHP của `backend/main.go`: dựng phiên Microsoft (coo
 
 Tính năng giữ lại từ bản Go: cache ngôn ngữ 7 ngày; cache link theo hạn thật của URL (`P1`/`se`); **stale-on-failure**; cache âm 60 giây khi bị rate-limit; **lockdown** khi Microsoft Sentinel chặn; khóa file để mỗi key chỉ gọi Microsoft một lần (thay singleflight); giới hạn tần suất theo IP; chỉ cho phép sản phẩm trong `products.json`; chỉ phát link `https` thuộc domain Microsoft.
 
+## Đăng nhập
+
+Toàn bộ ứng dụng và API nằm sau trang đăng nhập (`/login.php`, giao diện đồng bộ với repo testbank). Tài khoản mặc định: `hoang`; mật khẩu được lưu **dạng băm bcrypt** trong `app/config.php` (khóa `auth_users`), không lưu chữ thuần.
+
+- Phiên PHP lưu ở `storage/php-sessions/` (cookie `HttpOnly`, `SameSite=Lax`, tự thêm `Secure` khi chạy HTTPS), hết hạn sau 8 giờ không hoạt động.
+- Form đăng nhập/đăng xuất có token CSRF; sai quá 5 lần trong 15 phút (theo IP) thì khóa 15 phút.
+- Đổi mật khẩu hoặc thêm người dùng: tạo băm mới rồi đặt vào `app/config.local.php`:
+  ```bash
+  php -r 'echo password_hash("mat-khau-moi", PASSWORD_BCRYPT), "\n";'
+  ```
+  ```php
+  return ['auth_users' => ['hoang' => '$2y$12$...', 'nguoikhac' => '$2y$12$...']];
+  ```
+- Chỉ `/api.php?action=health` là công khai. Mã giao diện (`app/views/app.html`) nằm ngoài docroot và chỉ được `index.php` trả về khi đã đăng nhập.
+- Nên chạy qua **HTTPS** để mật khẩu không đi dạng rõ trên mạng.
+
 ## Yêu cầu
 
 - nginx + PHP-FPM, **PHP ≥ 8.1** với extension `curl`, `json`, `mbstring` (có sẵn ở hầu hết bản cài).
@@ -42,7 +58,7 @@ Tính năng giữ lại từ bản Go: cache ngôn ngữ 7 ngày; cache link the
    sudo nginx -t && sudo systemctl reload nginx
    ```
 
-Mở `http://server-của-bạn/` → chọn phiên bản → chọn ngôn ngữ → **Lấy link tải**. Kiểm tra nhanh: `/api.php?action=health`.
+Mở `http://server-của-bạn/` → đăng nhập → chọn phiên bản → chọn ngôn ngữ → **Lấy link tải**. Kiểm tra nhanh: `/api.php?action=health`.
 
 Bật HTTPS bằng certbot hoặc Cloudflare như bình thường.
 
@@ -68,11 +84,11 @@ Microsoft dùng hệ thống chống bot (Sentinel) và **có thể chặn IP c�
 
 ## Cập nhật danh mục sản phẩm
 
-`public/data/products.json` là bản sao của `frontend/public/data/products.json`. Khi repo gốc thêm bản Windows mới, chép đè file này (và thêm ID tương ứng nếu cần) — API chỉ chấp nhận ID có trong file.
+`app/data/products.json` là bản sao của `frontend/public/data/products.json`. Khi repo gốc thêm bản Windows mới, chép đè file này (nằm ngoài docroot) (và thêm ID tương ứng nếu cần) — API chỉ chấp nhận ID có trong file.
 
 ## Bảo mật
 
-- Chỉ `public/` được phục vụ; `app/` (mã, config) và `storage/` (cache) nằm ngoài docroot. Cấu hình nginx mẫu chỉ cho phép chạy `api.php`.
+- Chỉ `public/` được phục vụ; `app/` (mã, config) và `storage/` (cache) nằm ngoài docroot. Cấu hình nginx mẫu chỉ cho phép chạy `index/login/logout/api.php`.
 - Đầu vào được kiểm tra chặt (`product_id` nằm trong danh mục, `sku_id` theo regex, `product` eval theo whitelist) → không SSRF: mọi URL gọi ra là hằng số/whitelist; link trả về phải là `https` + domain Microsoft.
 - Frontend dựng DOM bằng `textContent` (không `innerHTML`) và có CSP chặt trong `index.html`.
 - Giới hạn tần suất theo IP chỉ tính cho request thật sự phải gọi Microsoft.

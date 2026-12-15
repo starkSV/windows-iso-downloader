@@ -3,9 +3,7 @@ declare(strict_types=1);
 /** Chạy: php tests/run.php   (không cần mạng, không cần PHPUnit) */
 
 $app = dirname(__DIR__) . '/app';
-foreach (['MsdlException', 'Store', 'RateLimiter', 'Http', 'Microsoft', 'EvalCenter', 'Service'] as $c) {
-    require_once "$app/$c.php";
-}
+require_once "$app/bootstrap.php";
 
 $fail = 0;
 function check(string $name, bool $ok): void
@@ -92,6 +90,21 @@ try { $svc->skus('10'); check('skus lỗi', false); } catch (MsdlException $e) {
 $calls = $ms->calls;
 try { $svc->skus('10'); } catch (MsdlException $e) {}
 check('skus: negative cache chặn gọi lại', $ms->calls === $calls);
+
+echo "Auth\n";
+$full = require "$app/config.php";
+$acfg = $cfg + ['auth_users' => $full['auth_users'], 'session_lifetime' => 3600, 'login_max_fails' => 3, 'login_fail_window' => 600, 'login_lock_secs' => 600, 'storage_dir' => $tmp];
+$auth = new Auth($acfg, $store);
+check('config không chứa mật khẩu chữ thuần', !str_contains(file_get_contents("$app/config.php"), '@Hoang2008') && str_starts_with($full['auth_users']['hoang'], '$2y$'));
+check('đúng mật khẩu → đăng nhập', password_verify('@Hoang2008', $full['auth_users']['hoang']));
+check('sai mật khẩu → từ chối', !password_verify('@hoang2008', $full['auth_users']['hoang']));
+$rc = new ReflectionMethod(Auth::class, 'recordFail'); $rc->setAccessible(true);
+check('chưa khóa ban đầu', $auth->lockedFor('9.9.9.9') === 0);
+$rc->invoke($auth, '9.9.9.9'); $rc->invoke($auth, '9.9.9.9');
+check('2 lần sai: chưa khóa', $auth->lockedFor('9.9.9.9') === 0);
+$rc->invoke($auth, '9.9.9.9');
+check('3 lần sai: khóa tạm', $auth->lockedFor('9.9.9.9') > 0);
+check('IP khác không bị khóa', $auth->lockedFor('8.8.8.8') === 0);
 
 array_map('unlink', glob("$tmp/*/*") ?: []);
 foreach (['cache', 'sessions', 'ratelimit'] as $d) { @rmdir("$tmp/$d"); }
