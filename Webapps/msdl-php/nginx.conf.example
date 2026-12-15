@@ -28,9 +28,11 @@ server {
     location / {
         try_files $uri $uri/ =404;   # "/" → index.php (kiểm tra đăng nhập)
     }
+    # URL đã có ?v=timestamp nên có thể cache dài; file đổi → URL đổi → tải bản mới
     location /assets/ {
-        expires 1h;
-        add_header Cache-Control "public";
+        expires 30d;
+        add_header Cache-Control "public, max-age=2592000";
+        add_header X-Content-Type-Options nosniff always;
     }
 
     # Chỉ các điểm vào sau được chạy PHP (index/login/logout/api); mọi .php khác trả 404

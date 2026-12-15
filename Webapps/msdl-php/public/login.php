@@ -46,7 +46,7 @@ $h = static fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
     <meta name="robots" content="noindex">
     <title>Đăng nhập · MSDL — Tải ISO Windows</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234f46e5'/%3E%3Cpath d='M16 7v12m0 0-5-5m5 5 5-5M8 24h16' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-    <link rel="stylesheet" href="assets/login.css">
+    <link rel="stylesheet" href="<?= $h(msdl_asset('assets/login.css')) ?>">
 </head>
 <body>
     <main class="shell">
@@ -109,6 +109,6 @@ $h = static fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
             <div class="note">Chỉ dành cho người dùng được cấp tài khoản.</div>
         </section>
     </main>
-    <script src="assets/login.js"></script>
+    <script src="<?= $h(msdl_asset('assets/login.js')) ?>"></script>
 </body>
 </html>

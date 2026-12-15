@@ -108,6 +108,10 @@ Lưu ý trung thực:
 - Frontend dựng DOM bằng `textContent` (không `innerHTML`) và có CSP chặt trong `index.html`.
 - Giới hạn tần suất theo IP chỉ tính cho request thật sự phải gọi Microsoft.
 
+## Chống cache file CSS/JS cũ
+
+`index.php` và `login.php` gắn `?v=<thời điểm sửa file>` vào URL của CSS/JS (hàm `msdl_asset()`), nên mỗi lần bạn cập nhật file, trình duyệt tự tải bản mới. Nhờ vậy nginx có thể cache `/assets/` 30 ngày. Trang HTML luôn gửi `Cache-Control: no-store`.
+
 ## Kiểm thử
 
 ```bash

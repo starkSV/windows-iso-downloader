@@ -34,3 +34,11 @@ function msdl_boot(): array
     $auth->start();
     return [$cfg, $store, $auth];
 }
+
+/** URL tài nguyên tĩnh kèm ?v=<thời điểm sửa file> → file đổi thì URL đổi, trình duyệt không dùng bản cache cũ. */
+function msdl_asset(string $path): string
+{
+    $file = dirname(__DIR__) . '/public/' . $path;
+    $v = is_file($file) ? (string)filemtime($file) : '0';
+    return $path . '?v=' . $v;
+}
