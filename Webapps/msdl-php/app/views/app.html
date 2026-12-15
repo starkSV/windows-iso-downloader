@@ -13,9 +13,18 @@
     <div class="wrap bar">
       <div class="brand"><span class="logo" aria-hidden="true">⬇</span><strong>MSDL</strong><span class="sub" data-i18n="tagline"></span></div>
       <div class="who">
-        <span id="whoName" class="muted"></span>
-        <button id="langBtn" class="ghost" type="button" aria-label="Language">EN</button>
-        <form id="logoutForm" method="POST" action="logout.php"><input type="hidden" name="csrf" id="logoutCsrf" value=""><button class="ghost" type="submit" data-i18n="logout"></button></form>
+        <span class="user" id="whoBox" hidden><span class="avatar" id="whoAvatar" aria-hidden="true"></span><span id="whoName"></span></span>
+        <div class="seg" role="group" aria-label="Language">
+          <button type="button" id="langVi" data-lang="vi" aria-pressed="false">VI</button>
+          <button type="button" id="langEn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <form id="logoutForm" method="POST" action="logout.php">
+          <input type="hidden" name="csrf" id="logoutCsrf" value="">
+          <button class="logout" type="submit" data-i18n-title="logout" title="Sign out">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+            <span data-i18n="logout"></span>
+          </button>
+        </form>
       </div>
     </div>
   </header>

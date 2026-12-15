@@ -56,7 +56,8 @@
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
     document.querySelectorAll('[data-i18n-ph]').forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
-    $('langBtn').textContent = lang === 'vi' ? 'EN' : 'VI';
+    $('langVi').setAttribute('aria-pressed', String(lang === 'vi')); $('langEn').setAttribute('aria-pressed', String(lang === 'en'));
+    document.querySelectorAll('[data-i18n-title]').forEach((el) => { el.title = t(el.dataset.i18nTitle); });
   }
 
   // ---------- helpers ----------
@@ -285,7 +286,9 @@
 
   async function init() {
     applyI18n(); renderFamilyChips();
-    $('langBtn').onclick = () => { lang = lang === 'vi' ? 'en' : 'vi'; localStorage.setItem('msdl.lang', lang); applyI18n(); renderFamilyChips(); };
+    document.querySelectorAll('.seg button').forEach((btn) => {
+      btn.onclick = () => { lang = btn.dataset.lang; localStorage.setItem('msdl.lang', lang); applyI18n(); renderFamilyChips(); renderProducts(); };
+    });
     $('tab-win').onclick = () => showTab(true);
     $('tab-eval').onclick = () => showTab(false);
     $('oldSearch').oninput = (e) => { query = e.target.value; renderProducts(); };
@@ -295,7 +298,7 @@
     $('evalLang').onchange = paintEval;
     try {
       const me = await api({ action: 'me' });
-      $('whoName').textContent = me.username; $('logoutCsrf').value = me.csrf;
+      $('whoName').textContent = me.username; $('whoAvatar').textContent = me.username.slice(0, 1); $('whoBox').title = me.username; $('whoBox').hidden = false; $('logoutCsrf').value = me.csrf;
       catalog = await api({ action: 'catalog' });
     }
     catch (e) { $('productGrid').append(el('p', { class: 'msg err', text: `${t('err')}: ${e.message}` })); return; }

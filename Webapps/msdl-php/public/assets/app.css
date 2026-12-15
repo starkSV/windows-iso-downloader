@@ -61,10 +61,23 @@ pre.code{margin:0;background:var(--code);color:#e5e7eb;padding:12px 14px;border-
 .spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--brand);border-radius:50%;animation:s .7s linear infinite;vertical-align:-2px;margin-right:6px}
 @keyframes s{to{transform:rotate(360deg)}}
 [hidden]{display:none!important}
-.who{display:flex;align-items:center;gap:8px}.who form{margin:0}#whoName{font-size:13px}
 .badge.OLD{background:#e0e7ff;color:#3730a3}.badge.ARCHIVE{background:#fef3c7;color:#92400e}
 @media (prefers-color-scheme:dark){.badge.OLD{background:#312e81;color:#c7d2fe}.badge.ARCHIVE{background:#78350f;color:#fde68a}}
 input[type=search]{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;min-width:260px;max-width:100%}
 .note-box{border:1px solid var(--line);border-left:4px solid var(--warn);background:var(--card);border-radius:10px;padding:12px 14px;margin:0 0 14px;color:var(--text)}
 .note-box p{margin:0 0 10px}
 .pcard.ext{border-style:dashed}
+/* Cụm bên phải thanh trên: người dùng · ngôn ngữ · đăng xuất */
+.who{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.who form{margin:0;display:flex}
+.who .user{display:flex;align-items:center;gap:8px;height:34px;padding:0 12px 0 4px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:600;max-width:150px}
+.who .user #whoName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.avatar{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-size:12px;font-weight:700;text-transform:uppercase;flex:none}
+.seg{display:flex;height:34px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--card);color:var(--muted);padding:0 11px;font-size:13px;font-weight:700;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--brand);color:#fff}
+.logout{display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.logout:hover{border-color:var(--bad);color:var(--bad)}
+.top .brand{min-width:0}
+@media(max-width:640px){.who .user{padding:0 4px;max-width:none}.who .user #whoName{display:none}.logout span{display:none}.logout{padding:0 10px}.wrap.bar{gap:8px}}
